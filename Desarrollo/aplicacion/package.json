@@ -1,0 +1,32 @@
+{
+  "name": "oficinademo-web",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Front end de Oficina Demo en HTML, CSS y JavaScript, servido con Node.js (Express) y conectado a PostgreSQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "db:revisar": "node --env-file-if-exists=.env scripts/revisar-bd.js",
+    "db:cargar": "node --env-file-if-exists=.env scripts/cargar-bd.js",
+    "crear-usuario": "node --env-file-if-exists=.env scripts/crear-usuario.js",
+    "crear-perfiles": "node --env-file-if-exists=.env scripts/crear-perfiles.js",
+    "regenerar-archivos": "node --env-file-if-exists=.env scripts/regenerar-archivos.js",
+    "db:er": "node scripts/er/generar-er.js --servir",
+    "db:diccionario": "node scripts/diccionario/generar.js \"../base de datos/scripts/oficinademo_DB.sql\" \"../base de datos/diccionario_datos_oficinademo.html\"",
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=2 \"tests/**/*.test.js\"",
+    "test:unidad": "node --test \"tests/unidad/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^4.21.2",
+    "mammoth": "^1.11.0",
+    "nodemailer": "^10.2.1",
+    "pdfmake": "^0.2.23",
+    "pg": "^8.23.1",
+    "pizzip": "^3.1.7"
+  }
+}

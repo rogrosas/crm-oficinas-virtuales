@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contratación en línea · Oficina Demo</title>
+<meta name="description" content="Contrate su servicio de Oficina Demo en línea y pague con Webpay o Mercado Pago.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Albert+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/sitio.css">
+<link rel="stylesheet" href="/css/contratar.css">
+</head>
+<body class="pg-publico pg-contratar">
+
+<div class="flag">VERSIÓN DE DESARROLLO — la contratación se guarda de verdad, pero el pago es de demostración: queda pendiente hasta que un ejecutivo lo confirme.</div>
+<header id="cabecera" data-sub="contratar en línea" data-activo="contratar" data-derecha="contratar"></header>
+
+<section class="hero" style="background-image:url('/img/hero-inicio.png')">
+  <h1>Contrate su servicio en línea, en minutos</h1>
+  <p>Elija su plan, ingrese sus datos y pague con Webpay o Mercado Pago. Su documento se genera, se revisa y se firma electrónicamente sin que usted mueva un papel.</p>
+  <div class="tags">
+    <div class="tag">Firma electrónica avanzada · Ley 19.799</div>
+    <div class="tag">Pago seguro Transbank / Mercado Pago</div>
+    <div class="tag">Revise y acepte su documento en Mi cuenta</div>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 C240,50 480,0 720,14 C960,28 1200,48 1440,26 L1440,44 L0,44 Z" fill="#F5F7F7"/></svg>
+
+<main class="wrap">
+
+  <div class="stepper lift" id="stepper"></div>
+
+  <!-- ============ ETAPA 1 · Servicio ============ -->
+  <section class="stage active" id="s1">
+    <div class="card">
+      <div class="head">
+        <h2>Elija el servicio que necesita</h2>
+        <p>Los mismos planes del sitio, ahora contratables en línea. Seleccione una familia de servicio y luego su plan.</p>
+      </div>
+
+      <div class="famtabs" id="famtabs" role="tablist"></div>
+      <div class="plans" id="plans"></div>
+      <div class="fam-note" id="famnote"></div>
+
+      <div class="acts">
+        <span class="info" id="selinfo">Ningún plan seleccionado</span>
+        <button class="btn btn-g" id="b1" disabled data-go="2">Continuar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ETAPA 2 · Datos ============ -->
+  <section class="stage" id="s2">
+    <div class="card">
+      <div class="head">
+        <h2>Sus datos</h2>
+        <p>Con estos datos se arma su contrato (los tratamos según nuestra <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>). Al terminar le llegará un correo para entrar a <b>Mi cuenta</b>, donde revisa y acepta su documento.</p>
+      </div>
+
+      <div class="cu" id="sesionCli" hidden>
+        <div class="ico">✓</div>
+        <div><div class="t" id="sesionT"></div><div class="s" id="sesionS">Use el mismo correo con que ingresa a Mi cuenta.</div></div>
+      </div>
+
+      <form id="datosForm" novalidate>
+        <div class="grid2">
+          <div class="f full"><label for="tipo">¿Contrata como…?</label>
+            <select id="tipo">
+              <option value="persona">Persona natural con giro</option>
+              <option value="empresa">Empresa ya constituida</option>
+              <option value="nueva">Aún no tengo empresa</option>
+            </select>
+          </div>
+          <div class="f"><label for="dNombre" id="lNombre">Nombre completo del titular</label><input id="dNombre" autocomplete="name" required></div>
+          <div class="f"><label for="dRut" id="lRut">RUT</label><input id="dRut" data-rut inputmode="text" maxlength="12" placeholder="18.204.331-5" autocomplete="off" required><span class="hint">Se usa para la boleta y para el documento.</span></div>
+          <div class="f"><label for="dMail">Correo electrónico</label><input type="email" id="dMail" placeholder="nombre@correo.cl" autocomplete="email" required><span class="hint">Aquí llegará el enlace para revisar su documento en Mi cuenta.</span></div>
+          <div class="f"><label for="dCel">Celular</label><input id="dCel" placeholder="+56 9 0000 0000" autocomplete="tel"></div>
+          <div class="f" id="fRut"><label for="eRut">RUT de la empresa</label><input id="eRut" data-rut inputmode="text" maxlength="12" placeholder="76.000.000-0" autocomplete="off"></div>
+          <div class="f" id="fGiro"><label for="eGiro">Giro</label><input id="eGiro" placeholder="Ej: Asesorías en marketing"></div>
+          <div class="f full" id="fExtra"><label for="eRazon" id="lRazon">Razón social</label><input id="eRazon" placeholder="Ej: Torres Diseño y Marketing SpA"></div>
+          <div class="f full"><label for="dCalle" id="lDom">Su domicilio</label>
+            <div class="dom">
+              <input id="dCalle" placeholder="Calle" autocomplete="address-line1" required>
+              <input id="dNum" placeholder="Número" autocomplete="off" required>
+              <input id="dDepto" placeholder="Depto u oficina (opcional)" autocomplete="address-line2">
+              <select id="dComuna" required><option value="">Comuna…</option></select>
+            </div>
+            <span class="hint">Va en la comparecencia del contrato.</span>
+          </div>
+          <div class="f full"><label for="region">Región donde necesita el servicio</label>
+            <select id="region">
+              <option value="metropolitana">Región Metropolitana</option>
+              <option value="valparaiso">Región de Valparaíso</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="preguntas" hidden>
+          <div class="lbl" style="margin-top:22px;">Datos para su documento</div>
+          <p class="hint" id="preguntasDoc" style="margin:0 0 10px;"></p>
+          <div class="grid2" id="preguntasCampos"></div>
+        </div>
+
+        <div class="aviso-error" id="errDatos" hidden style="margin-top:16px;"></div>
+
+        <div class="idnote">
+          <b>Sobre la verificación de identidad.</b> Los datos que usted ingresa son declarados. La verificación de identidad se realiza en el momento de firmar, a cargo del proveedor de firma electrónica avanzada acreditado, conforme a la Ley 19.799. Oficina Demo no solicita ni almacena su ClaveÚnica: su uso está reservado a organismos del Estado.
+        </div>
+      </form>
+
+      <div class="acts">
+        <button class="btn btn-o" data-go="1">Volver</button>
+        <button class="btn btn-g" id="b2" data-go="3">Ir a pagar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ETAPA 3 · Pago ============ -->
+  <section class="stage" id="s3">
+    <div class="card">
+      <div class="head">
+        <h2>Resumen y pago</h2>
+        <p>Pago en línea con Webpay Plus o Mercado Pago. La transferencia sigue disponible, pero deja de ser la única vía.</p>
+      </div>
+
+      <div class="paygrid">
+        <div>
+          <div class="lbl">Modalidad de pago</div>
+          <div class="modes" id="modes"></div>
+
+          <div class="lbl">Medio de pago</div>
+          <div class="pms">
+            <button class="pm on" data-pm="tbk"><div class="n">Webpay Plus</div><div class="s">Transbank · débito y crédito</div></button>
+            <button class="pm" data-pm="mp"><div class="n">Mercado Pago</div><div class="s">Tarjetas y saldo en cuenta</div></button>
+          </div>
+
+          <div class="aviso-error" id="errPago" hidden style="margin-top:14px;"></div>
+          <label class="legal"><input type="checkbox" id="legal"> Acepto las condiciones del servicio y autorizo la emisión de la boleta electrónica a mi RUT. Declaro que los datos ingresados son correctos y de mi titularidad.</label>
+        </div>
+
+        <div class="sum">
+          <div class="sum-h">Resumen de su contratación</div>
+          <div class="sum-b" id="sum"></div>
+        </div>
+      </div>
+
+      <div class="acts">
+        <button class="btn btn-o" data-go="2">Volver</button>
+        <button class="btn btn-g" id="bPay" data-pagar>Pagar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ETAPA 4 · Documento ============ -->
+  <section class="stage" id="s4">
+    <div class="card">
+      <div class="ok">
+        <div class="ok-ico">✓</div>
+        <h2 id="okTitle">Contratación registrada</h2>
+        <p id="okmsg"></p>
+      </div>
+
+      <div class="pipe" id="pipeOk"></div>
+
+      <div class="okgrid">
+        <a class="btn btn-d btn-w" href="/mi-cuenta">Ir a Mi cuenta</a>
+        <button class="btn btn-o btn-w" data-go="1">Contratar otro servicio</button>
+      </div>
+
+      <div class="fam-note" id="okNota"></div>
+
+      <div class="acts">
+        <span class="info">¿Dudas? info@oficinademo.test · +56 22 000 0000</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="pie"></footer>
+
+<script src="/js/layout.js"></script>
+<script src="/js/catalogo.js"></script>
+<script src="/js/rut.js"></script>
+<script src="/js/contratar.js"></script>
+</body>
+</html>

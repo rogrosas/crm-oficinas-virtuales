@@ -1,0 +1,7 @@
+# Contratos generados por el CRM: contienen datos personales de clientes
+Desarrollo/base de datos/Contratos/generados/
+# Credenciales y datos locales
+.env
+node_modules/
+# Archivos temporales de Word
+~$*
